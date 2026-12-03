@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoClipper: free long video to vertical clips with captions</title>
+<meta name="description" content="Free open-source tool. Finds highlight moments in a long video and cuts vertical 9:16 clips with karaoke captions. Runs locally.">
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0f1115;color:#e8e8ea;line-height:1.5}main{max-width:1000px;margin:auto;padding:24px}h1{font-size:2.2rem;margin:.2em 0}a{color:#ffd400}.btn{display:inline-block;background:#ffd400;color:#111;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;margin:6px 8px 6px 0}.btn.o{background:none;color:#ffd400;border:2px solid #ffd400}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:#191c23;border-radius:10px;padding:10px}video{width:100%;border-radius:8px;background:#000}.meta{color:#9aa;font-size:.85rem;margin:0}.tx{font-size:.85rem;color:#c8c8cc}.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.box{background:#191c23;border-radius:10px;padding:16px}code,pre{background:#000;padding:2px 6px;border-radius:4px}pre{padding:12px;overflow:auto}</style></head><body><main>
+<h1>AutoClipper</h1>
+<p>Give it a long video. It finds the best moments and cuts vertical 9:16 clips with word-by-word captions. Free, open source (MIT), runs on your own computer. Your video is never uploaded.</p>
+<a class="btn" href="https://github.com/Ansygroup/autoclipper">Get it free on GitHub</a><a class="btn o" href="https://payhip.com/b/9JZAO">Setup Pack $7</a>
+<h2>Real output</h2>
+<p>These 5 clips were made automatically from one 18 minute public-domain speech (JFK at Rice University, Wikimedia Commons). Processing took about 96 seconds on a single CPU core. Nothing was edited by hand.</p>
+<div class="grid">
+<div class="card"><video controls preload="none" playsinline poster="6-poster1.jpg" src="1-demo1.mp4"></video>
+<h3>Clip 1</h3><p class="meta">1:58 to 2:24 of the source (25 s) · score 1.96</p><p class="tx">No man can fully grasp how far and how fast we have come, but condense if you will, the 50 ,000 years of man&#x27;s recorded history in a time span of but a half -essentially. Stated in these terms, we know very little about the first …</p></div>
+<div class="card"><video controls preload="none" playsinline poster="7-poster2.jpg" src="2-demo2.mp4"></video>
+<h3>Clip 2</h3><p class="meta">8:46 to 9:07 of the source (21 s) · score 2.2</p><p class="tx">But why some say the moon? Why choose this as our goal? And they may well ask, why climb the highest mountain? Five thirty -five years ago, fly the Atlantic. Why does rice play Texas? We choose to go to the moon. We choose to go t…</p></div>
+<div class="card"><video controls preload="none" playsinline poster="8-poster3.jpg" src="3-demo3.mp4"></video>
+<h3>Clip 3</h3><p class="meta">9:13 to 9:39 of the source (26 s) · score 2.11</p><p class="tx">We choose to go to the moon and dislocate and do the other things, not because they are easy, but because they are hard. Because that goal will serve to organize and measure the best of our energies and skills. Because that challe…</p></div>
+<div class="card"><video controls preload="none" playsinline poster="9-poster4.jpg" src="4-demo4.mp4"></video>
+<h3>Clip 4</h3><p class="meta">16:20 to 17:03 of the source (43 s) · score 1.82</p><p class="tx">almost as hot as it is here today, and do all this, and do all this, and do it right, and do it first. If all this dictate is out, then we must be bald. I&#x27;m the one who&#x27;s doing all the work, so we get voices stay cool for a minute…</p></div>
+<div class="card"><video controls preload="none" playsinline poster="10-poster5.jpg" src="5-demo5.mp4"></video>
+<h3>Clip 5</h3><p class="meta">17:38 to 17:58 of the source (20 s) · score 1.99</p><p class="tx">was asked why did he want to climb it. He said because it is there for spaces there, and we&#x27;re going to climb it. And the moon and the planets are there, and new hopes for knowledge and peace are there. And therefore, as we set sa…</p></div>
+</div>
+<h2>How it works</h2>
+<p>Local speech-to-text (faster-whisper) gives word timestamps. Every 20 to 45 second window that starts and ends on a sentence is scored on speech pace, hook words, numbers, questions and loudness changes. The top non-overlapping windows are cut with ffmpeg and captioned.</p>
+<pre>pip install faster-whisper numpy
+python autoclipper.py talk.mp4 --clips 5 --out clips/</pre>
+<h2>Free or Setup Pack</h2>
+<div class="pr"><div class="box"><h3>Free, forever</h3><p>The full tool: transcription, highlight picking, vertical render, 4 caption styles, 2 layouts. MIT license.</p><a class="btn" href="https://github.com/Ansygroup/autoclipper">GitHub</a></div>
+<div class="box"><h3>Setup Pack, $7</h3><p>For people who do not want to touch a terminal: drag-and-drop launchers for Windows and Mac/Linux, a batch script for a whole folder, and a step-by-step setup guide. Same engine, less friction.</p><a class="btn" href="https://payhip.com/b/9JZAO">Buy on Payhip</a></div></div>
+<h2>Honest limits</h2>
+<ul><li>English speech only for now.</li><li>The picker is a heuristic for lively, quotable passages. Review the clips before posting.</li><li>No face tracking. Layouts are blurred-background fit or center crop.</li><li>Only cut videos you have the rights to use.</li></ul>
+<p style="color:#789;font-size:.85rem">Built by Stash Camp. Source: <a href="https://github.com/Ansygroup/autoclipper">github.com/Ansygroup/autoclipper</a></p>
+</main></body></html>
